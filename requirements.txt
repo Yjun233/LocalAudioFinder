@@ -1,0 +1,29 @@
+# LocalAudioFinder 运行时依赖
+# DejaVu 已内嵌在 vendor/dejavu（MIT），无需单独安装。
+#
+# 安装（项目内 venv）：
+#   python -m venv .venv
+#   .venv\Scripts\python -m pip install -r requirements.txt
+# 运行：
+#   .venv\Scripts\python main.py
+#
+# 注意：
+#   - 用 PySide6-Essentials 而不是完整 PySide6，可少装 WebEngine/PDF 等约 180 MB 组件，
+#     QtWidgets 功能完全一致。
+#   - 固定 6.8 LTS：Qt 6.12 在 Windows 10 上会报 "DLL load failed / 找不到指定的程序"。
+#   - pydub 解码 mp3 需要系统 PATH 上有 ffmpeg。
+
+PySide6-Essentials>=6.8,<6.9
+numpy>=1.24
+scipy>=1.10
+pydub>=0.25
+tqdm>=4.65
+matplotlib>=3.7
+pyaudiowpatch>=0.2.0
+
+# Python 3.13+ 专用：标准库 audioop 已被移除，pydub 需要回退实现
+audioop-lts>=0.2.0; python_version >= "3.13"
+
+# 打包 Windows exe 需要额外安装（不属于运行时依赖）：
+#   .venv\Scripts\python -m pip install pyinstaller
+#   然后运行 .venv\Scripts\python build_exe.py

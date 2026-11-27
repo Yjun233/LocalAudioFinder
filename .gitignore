@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 运行期数据：数据库、录音、日志、用户配置（含个人信息，不入库）
+data/
+config.json
+config.json.bak
+selftest.log
+*.log
+
+# 构建产物
+build/
+dist/
+*.spec
+.userdata_backup/
+
+# 编辑器 / 工具
+.idea/
+.vscode/
+.trae/
+.DS_Store
+Thumbs.db
