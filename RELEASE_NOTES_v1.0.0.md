@@ -5,7 +5,7 @@
 ## 下载
 
 - Windows x64：[`LocalAudioFinder-v1.0.0-win64.zip`](https://github.com/Yjun233/LocalAudioFinder/releases/download/v1.0.0/LocalAudioFinder-v1.0.0-win64.zip)（约 92.9 MB）
-- SHA-256：`095BC5F5BA6583A5C1F453313A94F5891E7AF41F8700D92BA96F79EF0BBD3AA3`
+- SHA-256：`3B7A76C4CE35DED6036DBF6CDC41750DBD85A60CE51C72AC9576A21F75B52E4D`
 
 ## 安装与运行
 
@@ -23,6 +23,7 @@
 - 增量建库与重建预检（残留 / 重复 / 新增）。
 - 文件识别：歌曲名、输入匹配度、库覆盖度、匹配哈希数、偏移秒数。
 - 识别结果条数可配置（每个项目独立设置，默认 10 条）。
+- 识别结果表按 `Ctrl+C` 只复制歌名，多行按行分隔。
 - 系统声音识别（听）：录制指定秒数的 WASAPI 回环声音后自动识别。
 - 识别结果支持 `Ctrl+C`、`Ctrl+A` 与右键复制。
 - 支持导入已有 DejaVu SQLite 数据库（带复制进度）。
