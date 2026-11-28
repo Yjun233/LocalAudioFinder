@@ -23,7 +23,8 @@ class BaseRecognizer(metaclass=abc.ABCMeta):
         matches, dedup_hashes, query_time = self.dejavu.find_matches(hashes)
 
         t = time()
-        final_results = self.dejavu.align_matches(matches, dedup_hashes, len(hashes))
+        final_results = self.dejavu.align_matches(matches, dedup_hashes, len(hashes),
+                                                  topn=self.dejavu.topn)
         align_time = time() - t
 
         return final_results, float(np.sum(fingerprint_times)), query_time, align_time

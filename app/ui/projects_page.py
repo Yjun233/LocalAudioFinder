@@ -110,6 +110,12 @@ class ProjectsPage(QWidget):
         self.limit_spin.setSuffix(" 秒")
         self.limit_spin.valueChanged.connect(self._on_params_changed)
         param_row.addWidget(self.limit_spin)
+        param_row.addSpacing(16)
+        param_row.addWidget(QLabel("结果条数："))
+        self.topn_spin = QSpinBox()
+        self.topn_spin.setRange(1, 100)
+        self.topn_spin.valueChanged.connect(self._on_params_changed)
+        param_row.addWidget(self.topn_spin)
         param_row.addStretch(1)
         fl.addLayout(param_row)
 
@@ -177,6 +183,9 @@ class ProjectsPage(QWidget):
         self.limit_spin.blockSignals(True)
         self.limit_spin.setValue(int(p.fingerprint_limit or 0))
         self.limit_spin.blockSignals(False)
+        self.topn_spin.blockSignals(True)
+        self.topn_spin.setValue(int(p.topn or 10))
+        self.topn_spin.blockSignals(False)
         for ext, cb in self._ext_checks.items():
             cb.blockSignals(True)
             cb.setChecked(ext in p.extensions)
@@ -189,7 +198,7 @@ class ProjectsPage(QWidget):
                       self.btn_import_db,
                       self.btn_add_folder, self.btn_rm_folder,
                       self.btn_open_folder, self.proc_spin, self.limit_spin,
-                      self.table):
+                      self.topn_spin, self.table):
                 w.setEnabled(False)
             for cb in self._ext_checks.values():
                 cb.setEnabled(False)
@@ -330,7 +339,9 @@ class ProjectsPage(QWidget):
             return
         p.n_processes = self.proc_spin.value()
         p.fingerprint_limit = self.limit_spin.value() or None
+        p.topn = max(1, min(100, self.topn_spin.value()))
         self.main.cfg.save()
+        self.main.engine.drop_cache()
 
     # -------------------------------------------------------------- imports
     def import_database(self):

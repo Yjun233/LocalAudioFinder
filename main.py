@@ -17,6 +17,8 @@ from app.paths import bootstrap  # noqa: E402
 
 bootstrap()
 
+from app.version import __version__  # noqa: E402
+
 
 def _redirect_frozen_streams():
     """windowed exe 没有控制台，把 stdout/stderr 落到 data/logs/app.log 方便排错。"""
@@ -73,6 +75,7 @@ def _selfcheck() -> int:
         pass
 
     log(f"root={paths.ROOT}")
+    log(f"version={__version__}")
     log(f"frozen={getattr(sys, 'frozen', False)}  executable={sys.executable}")
 
     work = None

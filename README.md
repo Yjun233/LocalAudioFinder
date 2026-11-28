@@ -1,5 +1,7 @@
 # LocalAudioFinder
 
+版本 **v1.0.0**
+
 本地音频指纹识别桌面工具：给本地音乐库建立指纹数据库，然后用一段音频（文件或系统正在播放的声音）快速识别出它对应哪首歌。
 
 基于 [DejaVu](https://github.com/worldveil/dejavu) 的音频指纹算法，界面使用 PySide6，全部计算在本机完成，不联网、不上传音频。
@@ -10,6 +12,7 @@
 - **多文件夹建库**：同一个项目可以挂多个音频文件夹；重建时以这些文件夹的并集为准，自动清理失效记录、去重、补录新增文件。
 - **增量建库 / 重建**：建库只处理新文件；重建会先预检（残留 / 重复 / 新增），确认后执行。
 - **文件识别**：选择本地音频文件，输出歌曲名、输入匹配度、库覆盖度、匹配哈希数、偏移秒数。
+- **结果条数可配置**：每个项目可设返回条数（默认 10），调大只会增加展示行，不会重复查询。
 - **系统声音识别（听）**：录制指定秒数的系统回环声音（WASAPI）后自动识别，适合识别网页/播放器里正在放的音乐。
 - **结果可复制**：结果表支持 `Ctrl+C`、`Ctrl+A`，右键可复制歌曲名 / 选中行 / 全部。
 - **导入已有数据库**：选择现成的 DejaVu SQLite 库即可创建项目，复制过程带字节级进度。
@@ -70,8 +73,8 @@ data/logs/app.log    # 打包版运行日志（窗口无控制台时用于排错
 产物：
 
 ```
-dist/LocalAudioFinder/LocalAudioFinder.exe   # 双击运行（onedir，需带 _internal）
-dist/LocalAudioFinder-win64.zip              # 分享包（不含 data/ 与 config.json）
+dist/LocalAudioFinder/LocalAudioFinder.exe          # 双击运行（onedir，需带 _internal）
+dist/LocalAudioFinder-v1.0.0-win64.zip              # 分享包（解压后顶层为 LocalAudioFinder-win64\）
 ```
 
 构建脚本会：
@@ -110,7 +113,7 @@ LocalAudioFinder/
 
 ## 第三方组件与许可
 
-- **[DejaVu](vendor/dejavu/LICENSE.md)** —— 音频指纹核心，MIT，已内嵌于 `vendor/dejavu`。
+- **[DejaVu](vendor/dejavu/LICENSE.md)** —— 音频指纹核心，MIT，已内嵌于 `vendor/dejavu`（仅新增 `topn` 配置支持，算法与全局常量保持原样）。
 - **PySide6 / Qt** —— LGPLv3。
 - **ffmpeg** —— 不随本项目分发，由使用者自行安装；其许可取决于所安装的构建（LGPL / GPL）。
 - numpy、scipy、matplotlib、pydub、tqdm、PyAudioWPatch 等依赖遵循各自的开源许可。

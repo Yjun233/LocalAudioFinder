@@ -82,6 +82,7 @@ class Project:
     extensions: List[str] = field(default_factory=lambda: list(DEFAULT_EXTENSIONS))
     n_processes: int = 4
     fingerprint_limit: Optional[int] = None
+    topn: int = 10
     created_at: str = field(default_factory=_now)
 
     def db_path(self) -> Path:
@@ -99,6 +100,7 @@ class Project:
             "extensions": list(self.extensions),
             "n_processes": int(self.n_processes),
             "fingerprint_limit": self.fingerprint_limit,
+            "topn": int(self.topn),
             "created_at": self.created_at,
         }
 
@@ -113,6 +115,7 @@ class Project:
             n_processes=int(d.get("n_processes") or 4),
             fingerprint_limit=(int(d["fingerprint_limit"])
                                if d.get("fingerprint_limit") not in (None, 0, "0") else None),
+            topn=max(1, min(100, int(d.get("topn") or 10))),
             created_at=str(d.get("created_at") or _now()),
         )
 
@@ -222,7 +225,8 @@ class AppConfig:
                      folders: Optional[List[Folder]] = None,
                      extensions: Optional[List[str]] = None,
                      n_processes: int = 4,
-                     fingerprint_limit: Optional[int] = None) -> Project:
+                     fingerprint_limit: Optional[int] = None,
+                     topn: int = 10) -> Project:
         pid = self.ensure_unique_id(name)
         if not db_file:
             db_file = f"data/databases/{pid}.db"
@@ -230,6 +234,7 @@ class AppConfig:
             id=pid, name=name, file=db_file, folders=list(folders or []),
             extensions=_norm_exts(extensions) or list(DEFAULT_EXTENSIONS),
             n_processes=int(n_processes), fingerprint_limit=fingerprint_limit,
+            topn=max(1, min(100, int(topn))),
         )
 
 

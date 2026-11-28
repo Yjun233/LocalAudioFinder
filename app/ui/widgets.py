@@ -85,7 +85,7 @@ class ResultsTable(QTableWidget):
     # --------------------------------------------------------------- events
     def keyPressEvent(self, event):
         if event.matches(QKeySequence.StandardKey.Copy):
-            self.copy_selected_rows()
+            self.copy_names()
             event.accept()
             return
         if event.matches(QKeySequence.StandardKey.SelectAll):

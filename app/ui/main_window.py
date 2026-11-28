@@ -12,8 +12,9 @@ from .. import paths
 from ..config import AppConfig
 from ..engine import Engine
 from ..tasks import Task
+from ..version import APP_NAME, __version__
 from .build_page import BuildPage
-from .dialogs import FfmpegDialog
+from .dialogs import AboutDialog, FfmpegDialog
 from .identify_page import IdentifyPage
 from .listen_page import ListenPage
 from .projects_page import ProjectsPage
@@ -23,7 +24,7 @@ from .widgets import human_size
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("LocalAudioFinder · 本地听歌识曲")
+        self.setWindowTitle(f"{APP_NAME} · 本地听歌识曲  v{__version__}")
         self.resize(1100, 780)
         self.cfg = AppConfig.load()
         if self.cfg.ffmpeg_path:
@@ -59,6 +60,9 @@ class MainWindow(QMainWindow):
         self.btn_ffmpeg.setToolTip("设置 ffmpeg 可执行文件路径（识别/建库需要）")
         self.btn_ffmpeg.clicked.connect(self.configure_ffmpeg)
         header.addWidget(self.btn_ffmpeg)
+        self.btn_about = QPushButton("关于")
+        self.btn_about.clicked.connect(self.show_about)
+        header.addWidget(self.btn_about)
         header.addStretch(1)
         root.addLayout(header)
 
@@ -158,6 +162,9 @@ class MainWindow(QMainWindow):
             self.refresh_status()
 
     # --------------------------------------------------------------- ffmpeg
+    def show_about(self):
+        AboutDialog(self).exec()
+
     def _update_ffmpeg_label(self):
         found = paths.ffmpeg_available()
         self.lbl_ffmpeg.setText("ffmpeg：可用" if found else "ffmpeg：未配置")

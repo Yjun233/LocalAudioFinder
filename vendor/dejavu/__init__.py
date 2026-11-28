@@ -37,6 +37,11 @@ class Dejavu:
         self.limit = self.config.get("fingerprint_limit", None)
         if self.limit == -1:  # for JSON compatibility
             self.limit = None
+        # number of results returned by align_matches; configurable, TOPN is the fallback
+        try:
+            self.topn = max(1, int(self.config.get("topn", TOPN)))
+        except (TypeError, ValueError):
+            self.topn = TOPN
         self.__load_fingerprinted_audio_hashes()
 
     def __load_fingerprinted_audio_hashes(self) -> None:

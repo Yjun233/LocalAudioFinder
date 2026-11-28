@@ -15,7 +15,45 @@ from .. import fileops, paths
 from ..config import (DEFAULT_EXTENSIONS, KNOWN_EXTENSIONS, Folder, Project,
                       _slug, validate_project)
 from ..tasks import Task
+from ..version import APP_NAME, GITHUB_URL, __version__
 from .widgets import human_size
+
+
+class AboutDialog(QDialog):
+    """关于：版本、主页与许可信息。"""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle(f"关于 {APP_NAME}")
+        self.setMinimumWidth(480)
+
+        root = QVBoxLayout(self)
+        title = QLabel(f"<h2 style='margin:0'>{APP_NAME}</h2>")
+        title.setTextFormat(Qt.TextFormat.RichText)
+        root.addWidget(title)
+
+        self.version_label = QLabel(f"版本 {__version__}")
+        root.addWidget(self.version_label)
+
+        desc = QLabel("本地音频指纹识别桌面工具。\n"
+                      "基于 DejaVu（MIT）音频指纹算法，建库与识别全部在本机完成。")
+        desc.setWordWrap(True)
+        root.addWidget(desc)
+
+        self.link_label = QLabel(
+            f'GitHub：<a href="{GITHUB_URL}">{GITHUB_URL}</a>')
+        self.link_label.setOpenExternalLinks(True)
+        self.link_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+        root.addWidget(self.link_label)
+
+        lic = QLabel("开源许可：MIT License\n"
+                     "DejaVu 版权归其作者所有，按其 MIT 许可分发。")
+        lic.setWordWrap(True)
+        root.addWidget(lic)
+
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.rejected.connect(self.reject)
+        root.addWidget(buttons)
 
 
 # ---------------------------------------------------------------- 复制数据库
@@ -146,6 +184,12 @@ class ProjectDialog(QDialog):
         self.limit_spin.setSuffix(" 秒")
         self.limit_spin.setValue(project.fingerprint_limit if project and project.fingerprint_limit else 0)
         param_layout.addWidget(self.limit_spin)
+        param_layout.addSpacing(16)
+        param_layout.addWidget(QLabel("结果条数"))
+        self.topn_spin = QSpinBox()
+        self.topn_spin.setRange(1, 100)
+        self.topn_spin.setValue(project.topn if project else 10)
+        param_layout.addWidget(self.topn_spin)
         param_layout.addStretch(1)
         root.addWidget(param_box)
 
@@ -218,6 +262,7 @@ class ProjectDialog(QDialog):
             extensions=self._selected_extensions(),
             n_processes=self.proc_spin.value(),
             fingerprint_limit=(self.limit_spin.value() or None),
+            topn=max(1, min(100, self.topn_spin.value())),
         )
         if self.project:
             proj.created_at = self.project.created_at

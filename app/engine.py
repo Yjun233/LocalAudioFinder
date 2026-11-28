@@ -75,7 +75,8 @@ class Engine:
             return self._dejavu
         db = project.db_path()
         db.parent.mkdir(parents=True, exist_ok=True)
-        cfg = {"database": {"file": str(db)}, "database_type": "sqlite"}
+        cfg = {"database": {"file": str(db)}, "database_type": "sqlite",
+               "topn": max(1, min(100, int(project.topn or 10)))}
         if project.fingerprint_limit:
             cfg["fingerprint_limit"] = int(project.fingerprint_limit)
         from dejavu import Dejavu
